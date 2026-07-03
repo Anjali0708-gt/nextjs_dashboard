@@ -1,59 +1,29 @@
 import React from 'react'
+import ReportFilter from './Report_compponent/ReportFilter'
 import Link from 'next/link'
-const Order = () => {
-  const orderdata = [
+import Filter from './Report_compponent/Filter'
+const Report = () => {
+  const Reportdata = [
     {
-      order_id: 1,
-      Artical: shirt,
-      client_name: urvind,
+      customer_id:1,
+      customer_name:"mohit",
+      status:"pending",
+      date:"30 june 2026",
     },
     {
-      order_id: 2,
-      Artical: tshirt,
-      client_name: muskan,
-    },
-    {
-      order_id: Anjali,
-      Artical: shirt,
-      client_name: anjali,
-    },
+      customer_id:10,
+      customer_name:"muskan",
+      status:"pending",
+      date:"13 feb 2026",
+    }
   ]
   return (
     <>
-      <h1>Order</h1>
-      <div>
-        <link>
-          <button>Add order</button>
-        </link>
-      </div>
-      <div>
-        <table>
-              <tbody>
-                <tr>
-                  <th>order_id</th>
-                  <th>name</th>
-                  <th>order_item</th>
-                  <th></th>
-                  <th></th>
-
-
-                </tr>
-                {orderdata.map((order)=>
-                (
-                  <tr>
-                    <td>{order.order_id}</td>
-                    <td>{order.client_name}</td>
-                    <td>{order.Artical}</td>
-                    <td><button>edit user</button></td>
-                    <td><button>delete user</button></td>
-
-                  </tr>
-                ))}
-              </tbody>
-        </table>
-      </div>
-    </>
+      <h1>Report</h1>
+      <button onClick= {()=>{<Filter/>}}>filter data</button>
+      <ReportFilter reportdata={Reportdata} />
+      </>
   )
 }
-export default Order
+export default Report
 

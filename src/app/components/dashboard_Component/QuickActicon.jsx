@@ -7,14 +7,14 @@ export const QuickActicon = () => {
 
       <div className="grid grid-cols-4 gap-4">
         <Link
-          href="/AddCustomer"
+          href="/Customer/CreateCustomer"
           className="border-2 border-blue-500 bg-blue-100 text-black py-3 rounded-lg text-center hover:bg-blue-200 transition"
         >
           Add Customer
         </Link>
 
         <Link
-          href="/Customer"
+          href="/Order/CreateOrder"
           className="border-2 border-blue-500 bg-blue-100 text-black py-3 rounded-lg text-center hover:bg-blue-200 transition"
         >
           Create Order

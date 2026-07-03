@@ -31,7 +31,7 @@ export default function Sidebar() {
         </Link>
 
         <Link
-          href="/AddCustomer"
+          href="/Customer"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition"
         >
             <FaUsers/>
@@ -39,7 +39,7 @@ export default function Sidebar() {
         </Link>
 
         <Link
-          href="/measurements"
+          href="/Measurement"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition"
         >
             
@@ -56,7 +56,7 @@ export default function Sidebar() {
         </Link>
 
         <Link
-          href="/reports"
+          href="/Report"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition"
         >
             <FaChartBar/>
