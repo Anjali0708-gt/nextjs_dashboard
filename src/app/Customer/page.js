@@ -1,25 +1,31 @@
 
+import axios from "axios";
 import CustomerTable from "./CustomerComponent/CustomerTable";
+const getdata=async()=>
+  {   try{
 
- const Customer = () => {
-  const dummydata=[
-      {
-        customer_id: 1,
-        name: "Urvind",
-        email: "urvind@example.com",
-        phone: "1234567890",
-      },
-      {
-        customer_id: 2,
-        name: "Muskan",
-        email: "muskan@example.com",
-        phone: "0987654321",
-      }
-    ]
+  
+      const res=await axios.get(`http://localhost:5000/api/Customer`)
+      console.log("datt....",res.data)
+      return res.data;
+  }
+  catch (e) {
+    console.log("Message:", e.message);
+
+    if (e.response) {
+        console.log("Status:", e.response.status);
+        console.log("Response:", e.response.data);
+    }
+
+    return { users: [] };
+}
+  }
+ const Customer =async () => {
+  const customerData=await getdata()
   return (
     
     <>
-    <CustomerTable data={dummydata}/>
+    <CustomerTable Customer={customerData.users} />
     </>
   )
 }

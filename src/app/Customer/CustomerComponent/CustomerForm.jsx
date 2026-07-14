@@ -1,32 +1,61 @@
+
 'use client'
+import axios from 'axios';
 import React,{useState} from 'react'
+import { CgPassword } from 'react-icons/cg';
 
 const CustomerForm = ({CustomerId}) => {
-
+    
      const editId=!!CustomerId;
     const[formdata,setFormdata]=useState({
         name:"",
         email:"",
         phone:"",
+        password:""
         
     });
      function handleFormdata(e)
      {
-       setFormdata({
+             setFormdata({
         ...formdata,
         [e.target.name]: e.target.value
        })
      }
-     function handleSubmit()
+     async function handleSubmit(e)
      {
+      e.preventDefault()
+
         if(editId)
         {
+           
             console.log("Update Customer",formdata);
             setFormdata(formdata)
         }
         else{
-            console.log("Add Customer",formdata);
-            setFormdata(formdata)
+async function handleSubmit(e) {
+  e.preventDefault();
+
+  try {
+    const res = await axios.post(
+      "http://localhost:5000/api/Customer/signin",
+      formdata
+    );
+    console.log(res.data);
+          setFormdata({
+        name: "",
+        email: "",
+        phone: "",
+        password: "",
+      });
+
+
+    
+  } catch (err) {
+    console.log(err.response?.status);
+    console.log(err.response?.data);
+    console.log(err.response?.config?.url);
+  }
+}   
         }
      }
   return (
@@ -36,23 +65,25 @@ const CustomerForm = ({CustomerId}) => {
         {editId ? `Edit Customer` : "Add Customer"}
       </h1>
 
-      <form action="" onSubmit={()=>handleSubmit} className="space-y-5">
+      <form action="" onSubmit={handleSubmit} className="space-y-5">
 
         <input
           type="text"
           placeholder="Name"
           name="name"
           value={formdata.name}
-          onChange={()=> handleFormdata}
+          onChange={handleFormdata}
           className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
+
+        
 
         <input
           type="text"
           placeholder="Email"
           name="email"
           value={formdata.email}
-          onChange={()=> handleFormdata}
+          onChange={handleFormdata}
           className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
 
@@ -61,11 +92,21 @@ const CustomerForm = ({CustomerId}) => {
           placeholder="Phone"
           name="phone"
           value={formdata.phone}
-          onChange={()=> handleFormdata}
+          onChange={handleFormdata}
+          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
+        
+        />
+
+        <input
+          type="password"
+          placeholder="enter pssword"
+        name="password"
+          value={formdata.password}
+          onChange={handleFormdata}
           className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
         />
 
-        <button
+        <button onClick={()=>{console.log("button click")}}
           type="submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-200"
         >

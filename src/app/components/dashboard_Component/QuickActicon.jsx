@@ -21,14 +21,14 @@ export const QuickActicon = () => {
         </Link>
 
         <Link
-          href="/Customer"
+          href="/Measurement/AddMeasurement"
           className="border-2 border-blue-500 bg-blue-100 text-black py-3 rounded-lg text-center hover:bg-blue-200 transition"
         >
           Add Measurements
         </Link>
 
         <Link
-          href="/Customer"
+          href="/Order/CreateOrder"
           className="border-2 border-blue-500 bg-blue-100 text-black py-3 rounded-lg text-center hover:bg-blue-200 transition"
         >
           Book Appointment

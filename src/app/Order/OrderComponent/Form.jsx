@@ -1,5 +1,5 @@
 "use client";
-
+import axios from "axios";
 import React, { useState } from "react";
 
 export default function Form({orderId}) {
@@ -7,62 +7,17 @@ export default function Form({orderId}) {
   console.log(EditId)
   
   const [formData, setFormData] = useState({
-    name: "",
-    phn_no: "",
-    gender: "",
-    date: "",
-    deliverdate: "",
-    garment_type: "",
-    fabric: "",
-    quantity: "",
-    color: "",
-    style: "",
-  });
-
+  customerName: "",
+  phone: "",
+  dressType: "",
+  amount: "",
+  orderDate: "",
+  deliveryDate: "",
+  status: "Pending",
+});
   
 
-  // Dropdown Data
-  const genders = ["Male", "Female", "Kids"];
-
-  const garments = [
-    "Shirt",
-    "T-Shirt",
-    "Pant",
-    "Jeans",
-    "Suit",
-    "Blazer",
-    "Kurta",
-    "Sherwani",
-    "Lehenga",
-    "Blouse",
-    "Salwar Suit",
-    "Skirt",
-    "Frock",
-  ];
-
-  const fabrics = [
-    "Cotton",
-    "Linen",
-    "Silk",
-    "Denim",
-    "Wool",
-    "Rayon",
-    "Polyester",
-    "Velvet",
-    "Khadi",
-    "Satin",
-  ];
-
-  const styles = [
-    "Regular Fit",
-    "Slim Fit",
-    "Loose Fit",
-    "Formal",
-    "Casual",
-    "Traditional",
-    "Party Wear",
-    "Designer",
-  ];
+  
 
   // Handle Change
   const handleChange = (e) => {
@@ -72,37 +27,39 @@ export default function Form({orderId}) {
     });
   };
 
+  const statusList = [
+  "Pending",
+  "In Progress",
+  "Complete",
+  "Delivered",
+];
+
   // Submit
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  try {
     if (EditId) {
-      console.log("data update");
-      console.log(formData);
+      // Update Order
+      const response = await axios.put(
+        `http://localhost:5000/api/order/${orderId}`,
+        formData
+      );
+
+      console.log(response.data);
     } else {
-      console.log("Create Order");
-      console.log(formData);
+      // Create Order
+      const response = await axios.post(
+        "http://localhost:5000/api/order",
+        formData
+      );
+
+      console.log(response.data);
     }
-  };
-
-  // Demo Edit Button
-  const handleEdit = () => {
-    
-
-    setFormData({
-      name: "Anjali",
-      phn_no: "9876543210",
-      gender: "Female",
-      date: "2026-06-30",
-      deliverdate: "2026-07-05",
-      garment_type: "Suit",
-      fabric: "Cotton",
-      quantity: "2",
-      color: "Blue",
-      style: "Designer",
-    });
-  };
-
+  } catch (error) {
+    console.log(error);
+  }
+};
   return (
     <div className="max-w-2xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
   <h1 className="text-3xl font-bold text-center mb-8">
@@ -110,157 +67,104 @@ export default function Form({orderId}) {
   </h1>
 
   <form onSubmit={handleSubmit} className="space-y-5">
-    {/* Customer Name */}
+
+   <div>
+  <label className="block mb-2 font-medium">Customer Name</label>
+  <input
+    type="text"
+    name="customerName"
+    placeholder="Enter Customer Name"
+    value={formData.customerName}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>
+
+<div>
+  <label className="block mb-2 font-medium">Phone Number</label>
+  <input
+    type="text"
+    name="phone"
+    placeholder="Enter Phone Number"
+    value={formData.phone}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>    {/* Order Date */}
+   {/* <div>
+  <label className="block mb-2 font-medium">Dress Type</label>
+
+   <select
+    name="dressType"
+    value={formData.dressType}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  >
+    <option value="">Select Dress</option>
+
+    {garments.map((item) => (
+      <option key={item} value={item}>
+        {item}
+      </option>
+    ))}
+  </select>
+</div> 
+ */}
+
     <div>
-      <label className="block mb-2 font-medium">Customer Name</label>
-      <input
-        type="text"
-        name="name"
-        placeholder="Enter Name"
-        value={formData.name}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
+  <label className="block mb-2 font-medium">Amount</label>
 
-    {/* Phone */}
+  <input
+    type="number"
+    name="amount"
+    placeholder="Enter Amount"
+    value={formData.amount}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>
+
     <div>
-      <label className="block mb-2 font-medium">Phone Number</label>
-      <input
-        type="text"
-        name="phn_no"
-        placeholder="Enter Phone Number"
-        value={formData.phn_no}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
+  <label className="block mb-2 font-medium">Order Date</label>
 
-    {/* Gender */}
+  <input
+    type="date"
+    name="orderDate"
+    value={formData.orderDate}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>
+
+   
     <div>
-      <label className="block mb-2 font-medium">Gender</label>
-      <select
-        name="gender"
-        value={formData.gender}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Select Gender</option>
+  <label className="block mb-2 font-medium">Delivery Date</label>
 
-        {genders.map((gender) => (
-          <option key={gender} value={gender}>
-            {gender}
-          </option>
-        ))}
-      </select>
-    </div>
+  <input
+    type="date"
+    name="deliveryDate"
+    value={formData.deliveryDate}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  />
+</div>
 
-    {/* Order Date */}
     <div>
-      <label className="block mb-2 font-medium">Order Date</label>
-      <input
-        type="date"
-        name="date"
-        value={formData.date}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
+  <label className="block mb-2 font-medium">Status</label>
 
-    {/* Delivery Date */}
-    <div>
-      <label className="block mb-2 font-medium">Delivery Date</label>
-      <input
-        type="date"
-        name="deliverdate"
-        value={formData.deliverdate}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-
-    {/* Garment */}
-    <div>
-      <label className="block mb-2 font-medium">Garment Type</label>
-      <select
-        name="garment_type"
-        value={formData.garment_type}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Select Garment</option>
-
-        {garments.map((item) => (
-          <option key={item} value={item}>
-            {item}
-          </option>
-        ))}
-      </select>
-    </div>
-
-    {/* Fabric */}
-    <div>
-      <label className="block mb-2 font-medium">Fabric</label>
-      <select
-        name="fabric"
-        value={formData.fabric}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Select Fabric</option>
-
-        {fabrics.map((item) => (
-          <option key={item} value={item}>
-            {item}
-          </option>
-        ))}
-      </select>
-    </div>
-
-    {/* Quantity */}
-    <div>
-      <label className="block mb-2 font-medium">Quantity</label>
-      <input
-        type="number"
-        name="quantity"
-        placeholder="Enter Quantity"
-        value={formData.quantity}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-
-    {/* Color */}
-    <div>
-      <label className="block mb-2 font-medium">Color</label>
-      <input
-        type="text"
-        name="color"
-        placeholder="Enter Color"
-        value={formData.color}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      />
-    </div>
-
-    {/* Style */}
-    <div>
-      <label className="block mb-2 font-medium">Style</label>
-      <select
-        name="style"
-        value={formData.style}
-        onChange={handleChange}
-        className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-      >
-        <option value="">Select Style</option>
-
-        {styles.map((item) => (
-          <option key={item} value={item}>
-            {item}
-          </option>
-        ))}
-      </select>
-    </div>
+  <select
+    name="status"
+    value={formData.status}
+    onChange={handleChange}
+    className="w-full border border-gray-300 rounded-lg p-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+  >
+    {statusList.map((item) => (
+      <option key={item} value={item}>
+        {item}
+      </option>
+    ))}
+  </select>
+</div>
 
     <button
       type="submit"
@@ -270,12 +174,8 @@ export default function Form({orderId}) {
     </button>
   </form>
 
-  <button
-    onClick={handleEdit}
-    className="w-full mt-4 bg-gray-700 text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition"
-  >
-    Demo Edit Data
-  </button>
+  
 </div>
   );
+  
 }

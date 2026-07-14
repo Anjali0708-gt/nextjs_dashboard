@@ -1,32 +1,25 @@
-import React from "react";
-import Link from "next/link";
+import axios from "axios";
 import { Table } from "./OrderComponent/Table";
 
-const Order = () => {
+const orderdata = async () => {
+  try {
+    const res = await axios.get("http://localhost:5000/api/order");
 
-  const order = [
-    {
-      order_id: 1,
-      Artical: "Shirt",
-      client_name: "Urvind",
-    },
-    {
-      order_id: 2,
-      Artical: "T-Shirt",
-      client_name: "Muskan",
-    },
-    {
-      order_id: 98,
-      Artical: "Shirt",
-      client_name: "Anjali",
-    },
-  ];
-  
+    return res.data.orders; 
+  } catch (e) {
+    console.log(e);
+    return [];
+  }
+};
+
+const Order = async () => {
+  const order = await orderdata();
+
   return (
-      <>
-      <Table dummydata={order}/>
-      </>   
+    <>
+      <Table dummydata={order} />
+    </>
   );
-}
+};
 
 export default Order;

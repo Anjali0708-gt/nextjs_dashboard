@@ -1,12 +1,12 @@
 "use client";
-
+import axios from "axios";
 import React, { useState } from "react";
 
-export default function Measurement_form({ MeasurementId }) {
-  const EditId = !!MeasurementId;
+export default function Measurement_form({ customer_id: customerId }) {
+  const EditId = Boolean(customerId);
 
   const [formData, setFormData] = useState({
-    customer_id: "",
+    customer_id: customerId || "",
     chest: "",
     waist: "",
     shoulder: "",
@@ -31,18 +31,29 @@ export default function Measurement_form({ MeasurementId }) {
   };
 
   // Submit
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  try {
     if (EditId) {
-      console.log("Update Measurement");
-      console.log(formData);
-    } else {
-      console.log("Create Measurement");
-      console.log(formData);
-    }
-  };
+      const res = await axios.put(
+        `http://localhost:5000/api/measurement/${customerId}`,
+        formData
+      );
 
+      console.log(res.data);
+    } else {
+      const res = await axios.post(
+        "http://localhost:5000/api/measurement/add",
+        formData
+      );
+
+      console.log(res.data);
+    }
+  } catch (err) {
+    console.log(err);
+  }
+};
   
   return (
     <div className="max-w-3xl mx-auto mt-10 bg-white shadow-lg rounded-lg p-8">
@@ -58,6 +69,7 @@ export default function Measurement_form({ MeasurementId }) {
             type="text"
             name="customer_id"
             value={formData.customer_id}
+            readOnly
             onChange={handleChange}
             className="w-full border rounded-lg p-2"
           />

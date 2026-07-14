@@ -3,8 +3,8 @@ import Form from "../../OrderComponent/Form";
 
 
 
- async function Edit({ params }) {
-  const {id}= await params;
+ function Edit({ params }) {
+  const {id}=  params;
   return(
     <>
       

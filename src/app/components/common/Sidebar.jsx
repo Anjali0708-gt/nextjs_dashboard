@@ -63,13 +63,6 @@ export default function Sidebar() {
           Reports
         </Link>
 
-        <Link
-          href="/settings"
-          className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition"
-        >
-            <FaCog/>
-          Settings
-        </Link>
 
       </div>
 

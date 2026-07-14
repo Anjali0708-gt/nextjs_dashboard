@@ -1,10 +1,10 @@
 import Form from "../../measurement_component/Measurement_form"
- const EditMeasurement = async(params) => 
+ const EditMeasurement = ({params}) => 
 {
-     const {id}= await params;
+     const {id}=  params;
     return(
         <>
-        <Form MeasurementId={id}/>
+        <Form customer_id={id}/>
         
         </>
     )
