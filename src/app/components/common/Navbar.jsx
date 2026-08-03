@@ -1,5 +1,5 @@
 'use client';
-
+import Link from "next/link";
 import { FaUserCircle } from 'react-icons/fa';
 
 export default function Navbar() {
@@ -12,7 +12,13 @@ export default function Navbar() {
 
   <div className="flex items-center gap-3 cursor-pointer hover:text-gray-300">
     <FaUserCircle className="text-2xl" />
-    <span>Logout</span>
+  <Link
+          href="/Cart"
+          className="border-2 border-blue-500 bg-blue-100 text-black py-3 rounded-lg text-center hover:bg-blue-200 transition"
+        >
+          Add to cart
+        </Link>
+    
   </div>
 
 </nav>

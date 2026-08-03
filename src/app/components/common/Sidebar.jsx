@@ -63,19 +63,15 @@ export default function Sidebar() {
           Reports
         </Link>
 
-
-      </div>
-
-      {/* Footer */}
-      <div className="p-4 border-t border-slate-700">
-        <Link
-          href="/profile"
+              <Link
+          href="/Product"
           className="flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-slate-800 transition"
-        
         >
-            <FaUserCircle/>
-          User Account
+            <FaChartBar/>
+          Product
         </Link>
+
+
       </div>
 
     </div>

@@ -1,6 +1,7 @@
 "use client";
 import axios from "axios";
-import React, { useState } from "react";
+
+import React, { useState,useEffect } from "react";
 
 export default function Measurement_form({ customer_id: customerId }) {
   const EditId = Boolean(customerId);
@@ -22,6 +23,46 @@ export default function Measurement_form({ customer_id: customerId }) {
     date: "",
   });
 
+  useEffect(() => {
+  if (EditId) {
+    fetchData();
+  }
+}, [customerId]);
+
+
+const fetchData = async () => {
+  try {
+    const res = await axios.get(
+      `http://localhost:5000/api/measurement/${customerId}`
+    );
+
+    console.log(res.data);
+
+    const measurement = res.data.measurement || res.data;
+
+    setFormData({
+      customer_id: measurement._id || "",
+      chest: measurement.chest || "",
+      waist: measurement.waist || "",
+      shoulder: measurement.shoulder || "",
+      sleeve_length: measurement.sleeve_length || "",
+      neck: measurement.neck || "",
+      shirt_length: measurement.shirt_length || "",
+      hip: measurement.hip || "",
+      inseam: measurement.inseam || "",
+      thigh: measurement.thigh || "",
+      knee: measurement.knee || "",
+      bottom: measurement.bottom || "",
+      notes: measurement.notes || "",
+      date: measurement.date
+        ? measurement.date.split("T")[0]
+        : "",
+    });
+
+  } catch (err) {
+    console.log(err);
+  }
+};
   // Handle Input Change
   const handleChange = (e) => {
     setFormData({

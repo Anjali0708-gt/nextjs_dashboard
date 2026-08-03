@@ -2,15 +2,9 @@
 import Form from "../../OrderComponent/Form";
 
 
+ async function Edit({ params }) {
+  const { id } = await params;
 
- function Edit({ params }) {
-  const {id}=  params;
-  return(
-    <>
-      
-      <Form orderId={id} />
-    </>
-  )
+  return <Form orderId={id} />;
 }
-
 export default Edit

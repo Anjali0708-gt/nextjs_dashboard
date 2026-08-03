@@ -1,9 +1,11 @@
 "use client";
+import React, { useEffect, useState } from "react";
 import axios from "axios";
-import React, { useState } from "react";
+
 
 export default function Form({orderId}) {
   const EditId= !!orderId;
+  console.log(orderId);
   console.log(EditId)
   
   const [formData, setFormData] = useState({
@@ -18,7 +20,31 @@ export default function Form({orderId}) {
   
 
   
+useEffect(() => {
+  if (EditId) {
+    fetchOrder();
+  }
+}, [orderId]);
 
+const fetchOrder = async () => {
+  try {
+    const response = await axios.get(
+      `http://localhost:5000/api/order/${orderId}`
+    );
+
+    setFormData({
+      customerName: response.data.customerName,
+      phone: response.data.phone,
+      dressType: response.data.dressType,
+      amount: response.data.amount,
+      orderDate: response.data.orderDate?.split("T")[0],
+      deliveryDate: response.data.deliveryDate?.split("T")[0],
+      status: response.data.status,
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
   // Handle Change
   const handleChange = (e) => {
     setFormData({

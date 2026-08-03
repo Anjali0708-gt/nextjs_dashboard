@@ -1,12 +1,15 @@
 
 'use client'
+import Link from 'next/link'
 import axios from 'axios';
-import React,{useState} from 'react'
+import React,{useState,useEffect} from 'react'
 import { CgPassword } from 'react-icons/cg';
 
 const CustomerForm = ({CustomerId}) => {
     
      const editId=!!CustomerId;
+     console.log(CustomerId)
+     console.log(editId)
     const[formdata,setFormdata]=useState({
         name:"",
         email:"",
@@ -14,6 +17,26 @@ const CustomerForm = ({CustomerId}) => {
         password:""
         
     });
+      useEffect(()=>
+      {
+        if(editId)
+        {
+          fetchdata()
+        }
+      },[CustomerId])
+const fetchdata = async () => {
+  const res = await axios.get(
+    `http://localhost:5000/api/Customer/${CustomerId}`
+  );
+  console.log(res.data)
+
+  setFormdata({
+    name: res.data.user.name || "",
+    email: res.data.user.email || "",
+    phone: res.data.user.phone || "",
+    password: ""
+  });
+};
      function handleFormdata(e)
      {
              setFormdata({
@@ -40,6 +63,8 @@ async function handleSubmit(e) {
       "http://localhost:5000/api/Customer/signin",
       formdata
     );
+      alert("Reset link sent successfully");
+
     console.log(res.data);
           setFormdata({
         name: "",
@@ -96,15 +121,17 @@ async function handleSubmit(e) {
           className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
         
         />
+       {editId ? (
+  <Link href="/ForgetPassword">
+        Forgot Password?
+      </Link>
 
-        <input
-          type="password"
-          placeholder="enter pssword"
-        name="password"
-          value={formdata.password}
-          onChange={handleFormdata}
-          className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        />
+) : (
+  <input 
+    type="password" 
+    placeholder="Enter password"
+  />
+)}
 
         <button onClick={()=>{console.log("button click")}}
           type="submit"

@@ -2,6 +2,7 @@
 import "./globals.css";
 import  Sidebar  from "./components/common/Sidebar";
 import Navbar from "./components/common/Navbar";
+import Providers from "./Providers";
 
 
 export const metadata = {
@@ -22,7 +23,9 @@ export default function RootLayout({ children }) {
        <div className="flex-1 flex flex-col w-full overflow-hidden">
         <Navbar/>
         <div className="flex-1 overflow-y-auto">
+          <Providers>
           {children}
+          </Providers>
         </div>
         </div>
         
