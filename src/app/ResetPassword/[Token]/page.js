@@ -1,16 +1,57 @@
-import ResetPasswordForm from "../../PaswordComponent/Resetpassword.jsx";
+// import ResetPasswordForm from "../../PaswordComponent/Resetpassword.jsx";
 
+// # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-export default function ResetPasswordPage(){
+// # dependencies
+// /node_modules
+// /.pnp
+// .pnp.*
+// .yarn/*
+// !.yarn/patches
+// !.yarn/plugins
+// !.yarn/releases
+// !.yarn/versions
 
-return(
+// # testing
+// /coverage
 
-<div className="flex justify-center items-center min-h-screen">
+// # next.js
+// /.next/
+// /out/
 
-<ResetPasswordForm />
+// # production
+// /build
 
-</div>
+// # misc
+// .DS_Store
+// *.pem
 
-)
+// # debug
+// npm-debug.log*
+// yarn-debug.log*
+// yarn-error.log*
+// .pnpm-debug.log*
 
-}
+// # env files (can opt-in for committing if needed)
+// .env*
+
+// # vercel
+// .vercel
+
+// # typescript
+// *.tsbuildinfo
+// next-env.d.ts
+
+// export default function ResetPasswordPage(){
+
+// return(
+
+// <div className="flex justify-center items-center min-h-screen">
+
+// <ResetPasswordForm />
+
+// </div>
+
+// )
+
+// }
